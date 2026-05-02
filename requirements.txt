@@ -1,0 +1,20 @@
+# HomeschoolAI — requirements.txt
+# Install with: pip3 install -r requirements.txt
+
+# ── Core LLM (from ~/Desktop/GITHUB REPO/llama-cpp-python-main) ──────────────
+llama-cpp-python>=0.3.0        # Mistral 7B inference via llama.cpp (Metal)
+
+# ── RAG / Document processing ─────────────────────────────────────────────────
+PyMuPDF>=1.23.0                # PDF parsing  (fitz)
+python-docx>=1.1.0             # DOCX parsing
+numpy>=1.26.0                  # Vector math for cosine similarity
+scikit-learn>=1.4.0            # TF-IDF fallback embeddings
+
+# ── Desktop UI ────────────────────────────────────────────────────────────────
+PyQt6>=6.6.0                   # Native macOS desktop UI
+
+# ── PDF export (bonus feature) ────────────────────────────────────────────────
+reportlab>=4.0.0               # Export lessons to PDF
+
+# ── Model download helper ─────────────────────────────────────────────────────
+huggingface-hub>=0.20.0        # Llama.from_pretrained() dependency

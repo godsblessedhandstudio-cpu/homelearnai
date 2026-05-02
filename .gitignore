@@ -1,0 +1,63 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# ── Virtual environments ──────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── macOS ─────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ── Model weights (large binary files) ───────────────────
+models/*.gguf
+models/*.bin
+models/*.safetensors
+models/*.pt
+models/*.pth
+
+# ── App data / database ───────────────────────────────────
+data/
+exports/
+
+# ── RAG index (auto-rebuilt) ──────────────────────────────
+rag/index/
+rag/*.faiss
+rag/*.pkl
+
+# ── Uploaded resources ───────────────────────────────────
+resources/
+
+# ── Logs / temp ───────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+
+# ── IDE / editor ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Environment / secrets ────────────────────────────────
+.env
+.env.*
+secrets.py
