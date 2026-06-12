@@ -37,6 +37,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Wire each synced model to the sync change log so changes made through
+        // the web UI propagate in real time to the mobile app and desktop CLI.
+        if (config('sync.enabled', true)) {
+            foreach ((array) config('sync.entities', []) as $modelClass) {
+                if (class_exists($modelClass)) {
+                    $modelClass::observe(\App\Observers\SyncObserver::class);
+                }
+            }
+        }
     }
 }
