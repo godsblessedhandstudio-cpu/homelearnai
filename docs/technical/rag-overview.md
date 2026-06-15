@@ -12,7 +12,8 @@ system currently exists in the codebase.
 4. [Common Pitfalls](#common-pitfalls)
 5. [RAG vs. a Large Context Window](#rag-vs-a-large-context-window)
 6. [RAG for a CLI / Coding Agent](#rag-for-a-cli--coding-agent)
-7. [Recommended Next Steps](#recommended-next-steps)
+7. [Memory vs. Retrieval for Agent Rules & Patterns](#memory-vs-retrieval-for-agent-rules--patterns)
+8. [Recommended Next Steps](#recommended-next-steps)
 
 ## What RAG Is
 
@@ -118,6 +119,33 @@ relatively static** — documentation sets, internal wikis, historical tickets,
 runbooks. In that case, expose RAG **as an MCP tool** (e.g. a `search_docs` tool
 backed by a vector store) so the agent *chooses* to call it, rather than bolting
 RAG onto its core code-retrieval loop.
+
+## Memory vs. Retrieval for Agent Rules & Patterns
+
+A common goal is to make a coding agent "remember my rules and patterns." It is
+tempting to reach for RAG, but **retrieval and memory are different things**, and
+for rules/patterns RAG is usually the wrong fit:
+
+- **Retrieval (RAG)** finds chunks *similar to the current query*. A rule is only
+  applied if the question happens to be semantically close to it — unreliable for
+  rules that should *always* hold.
+- **Memory** is durable, writable state the agent carries forward by default.
+  That is what "remember" actually means.
+
+For an agent like Claude Code, the right mechanisms, in order of impact:
+
+| Mechanism | What it is | Best for |
+|---|---|---|
+| **`CLAUDE.md`** | Auto-loaded into context every session. Project root for shared rules; `~/.claude/CLAUDE.md` for personal/desktop-wide style across all projects. | The default. Conventions, architecture, commands, "always do X." |
+| **Memory tool** | A `/memories` directory the agent reads/writes; persists across sessions and the agent updates it itself. | Accumulating patterns over time rather than writing them all up front. |
+| **Skills** | A folder with a `SKILL.md`; the short description sits in context, full file loads on demand. | Larger, situational patterns ("how we write migrations") you don't want in every prompt. |
+| **Hooks** | Harness-executed commands on lifecycle events (configured in settings). | Rules that must *always* run (format, lint, block a dangerous command) — enforcement, not just memory. This project already uses hooks. |
+
+**Where RAG still fits:** only when the rule/pattern library is *large* — hundreds
+of documented conventions, a sizeable internal style guide — and you want to pull
+in only the relevant slice per task. Then expose it as a `search_patterns` **MCP
+tool** backed by a vector store, so the agent *chooses* to call it. For anything
+that fits comfortably in a `CLAUDE.md`, that is a lot of machinery for no benefit.
 
 ## Recommended Next Steps
 
